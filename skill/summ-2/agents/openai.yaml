@@ -1,0 +1,7 @@
+interface:
+  display_name: "Summ 2"
+  short_description: "Адаптивное саммари текста и медиа"
+  default_prompt: "Используй $summ-2, чтобы сделать краткое и точное саммари предоставленного материала."
+
+policy:
+  allow_implicit_invocation: false
