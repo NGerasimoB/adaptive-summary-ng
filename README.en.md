@@ -1,22 +1,57 @@
 # Summ 2
 
-[Русский](README.md) · Codex · 2026.12.13
+**Summarize books and videos or extract decisions, deadlines and open questions from meetings.**
 
-Summarize books and videos or extract decisions, deadlines and open questions from meetings.
+Codex · 2026.12.13 · [Русский](README.md)
 
-## Example
+[Features](#features) · [Install](#install) · [Commands](#commands) · [FAQ](#faq)
 
-> `$summ-2` Summarize the attached meeting. Separate proposals from decisions and identify cancellations.
+<a name="features"></a>
 
-## Agent installation prompt
+## What Summ 2 does
 
-> Install only summ-2 from https://github.com/NGerasimoB/adaptive-summary-ng into Codex using the default branch. Follow the README mapping and requirements, preserve local edits and exclude .git. Check SKILL.md names and dependencies. Report installed paths and missing tools without running a production task.
+```text
+$summ-2 Summarize the attached meeting. Separate proposals from decisions and identify cancellations.
+```
 
-## Manual setup
+A brief with current decisions, dropped proposals and open questions.
+
+## Why use it
+
+If a Friday launch moves to Monday at the end of a meeting, the team needs one current date. Summ 2 distinguishes final decisions from earlier proposals. Timestamps let you revisit disputed figures.
+
+## How it works
+
+1. Identify the audience and recording range.
+2. Check statements against slides and later corrections.
+3. Group outcomes by topic and flag unresolved questions.
+
+<a name="install"></a>
+
+## Installation
+
+Paste into Codex:
+
+```text
+Install from https://github.com/NGerasimoB/adaptive-summary-ng, branch main:
+skill/summ-2 → $CODEX_HOME/skills/summ-2
+Copy the folders with resources, excluding .git.
+CODEX_HOME defaults to ~/.codex. Preserve local edits.
+Check dependencies and skill discovery. Report missing components.
+Do not run production tasks during setup.
+```
+
+<details>
+<summary><strong>Requirements and dependencies</strong></summary>
 
 Codex skill files: Windows, macOS and Linux. Runtime requirements depend on the task.
 
 Text needs only Codex and the source. Local video uses FFmpeg and FFprobe; scene scanning also needs Python 3.11+ and `python -m pip install numpy`. Spoken content requires audio access or a transcript.
+
+</details>
+
+<details>
+<summary><strong>Manual installation and setup</strong></summary>
 
 1. Download the [current branch ZIP](https://github.com/NGerasimoB/adaptive-summary-ng/archive/refs/heads/main.zip) and extract it, or run:
 
@@ -32,16 +67,67 @@ Text needs only Codex and the source. Local video uses FFmpeg and FFprobe; scene
 
 No Whisper required for text. For transcription plus summary install [Transcribe Local Media](https://github.com/NGerasimoB/Transcribe-Local-Media-NG) separately.
 
-## Verify, update and uninstall
+</details>
+
+<details>
+<summary><strong>Verification, updates and removal</strong></summary>
 
 - Check `skills/summ-2/SKILL.md`. In a fresh Codex chat select `$summ-2` and ask what inputs it needs without running it. Verify it appears in the picker and describes its inputs.
 - Download a fresh copy or run `git pull --ff-only` in a clean clone. Save local edits outside the skills directory and replace only mapped folders.
 - Remove only the installed folders from `skills` to uninstall. Start a new chat.
 
-## Changes · 2026.12.13
+</details>
 
-Added timestamped frame review, recurring discussion tracking and a trading meeting format.
+<a name="commands"></a>
 
-## Credits and licensing
+## Commands
 
-[NGerasimoB](https://github.com/NGerasimoB) · No package-wide license is specified. Third-party components keep their own terms.
+| Request | Result |
+| :--- | :--- |
+| `$summ-2 Compare these two meetings. What got resolved?` | Updates on earlier questions and remaining disagreements |
+| `$summ-2 Find discrepancies between slides and speech` | Both values with timestamps when available |
+
+<a name="faq"></a>
+
+## FAQ
+
+<details>
+<summary><strong>What if nobody named an owner?</strong></summary>
+
+The brief leaves unassigned work open rather than inventing names or dates.
+
+</details>
+
+<details>
+<summary><strong>Do I need a transcript?</strong></summary>
+
+No. Accessible content is enough. If you supply text only, checking the screen requires the recording.
+
+</details>
+
+<details>
+<summary><strong>Change history</strong></summary>
+
+2026.12.13 · Added timestamped frame review, recurring discussion tracking and a trading meeting format.
+
+</details>
+
+<details>
+<summary><strong>Technical documentation</strong></summary>
+
+- [summ-2](skill/summ-2/SKILL.md)
+- [video.md](skill/summ-2/references/video.md)
+- [meeting-and-book-discussion.md](skill/summ-2/references/meeting-and-book-discussion.md)
+
+</details>
+
+<details>
+<summary><strong>License and sources</strong></summary>
+
+No package-wide license is specified. Third-party components keep their own terms.
+
+</details>
+
+---
+
+Package by [NGerasimoB](https://github.com/NGerasimoB) · [More skills](https://github.com/NGerasimoB?tab=repositories)
