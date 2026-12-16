@@ -2,7 +2,7 @@
 
 **Summarize books and videos or extract decisions, deadlines and open questions from meetings.**
 
-Codex · 2026.12.13 · [Русский](README.md)
+Codex · 2026.12.17 · [Русский](README.md)
 
 [Features](#features) · [Install](#install) · [Commands](#commands) · [FAQ](#faq)
 
@@ -15,6 +15,8 @@ $summ-2 Summarize the attached meeting. Separate proposals from decisions and id
 ```
 
 A brief with current decisions, dropped proposals and open questions.
+
+**If you only have a local recording**, provide it and request a summary. For speech without a transcript, install [Transcribe Local Media](https://github.com/NGerasimoB/Transcribe-Local-Media-NG) on Windows with NVIDIA. Temporary text is not saved beside the source. If you request both outputs, one transcription serves both.
 
 ## Why use it
 
@@ -107,6 +109,8 @@ No. Accessible content is enough. If you supply text only, checking the screen r
 
 <details>
 <summary><strong>Change history</strong></summary>
+
+2026.12.17 · Added a single `summary-text` pass for local recordings without a transcript.
 
 2026.12.13 · Added timestamped frame review, recurring discussion tracking and a trading meeting format.
 
